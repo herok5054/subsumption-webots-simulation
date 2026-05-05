@@ -1,0 +1,255 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/k-team/khepera3/protos/Khepera3.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5528242601087875 -0.5839799999165569 0.5944347711335785 4.211397981706788
+  position 38.85328529146453 4.045085508314667 163.5640079293086
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0 0 -6.19
+  floorSize 50 50
+  floorTileSize 50 50
+  floorAppearance Appearance {
+    texture ImageTexture {
+      url [
+        "floor.jpg"
+      ]
+    }
+  }
+}
+DEF Red_BOT Robot {
+  translation 10.928836062089134 -10.6972795249744 -6.190227103003065
+  rotation 0.014231136553393529 -0.0007071144481072755 0.9998984822178479 3.042913956118825
+  children [
+    DEF MAIN_BODY Pose {
+      translation 0 0 0.0415
+      rotation 0 0 1 1.570796
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.0820075 0.364731 0.8
+            roughness 1
+            metalness 0
+          }
+          geometry DEF BODY Cylinder {
+            height 0.08
+            radius 0.045
+          }
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 10415.216467451493
+        axis 0 1 0
+        anchor 0 0 0.025
+      }
+      device [
+        RotationalMotor {
+          name "left wheel motor"
+          consumptionFactor 70
+          maxVelocity 100
+        }
+        PositionSensor {
+          name "left wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0.044999999999999214 0.025
+        rotation 0.6926917605654457 -0.6926912808343859 -0.2008903041482121 2.745090114123971
+        children [
+          DEF WHEEL Pose {
+            rotation 0.577656895078166 0.5771968951617173 -0.5771968951617173 -2.093935
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0 0
+                  roughness 1
+                  metalness 0
+                }
+                geometry Cylinder {
+                  height 0.01
+                  radius 0.025
+                }
+              }
+            ]
+          }
+        ]
+        name "left wheel"
+        boundingObject USE WHEEL
+        physics DEF PHYSICS_WHEEL Physics {
+          density -1
+          mass 0.05
+        }
+        linearVelocity -0.1492689419316953 0.014779011820783047 -1.2870290731095612e-06
+        angularVelocity -0.5911725240056495 -5.970804124589393 0.0001252021769847848
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 10377.991297647523
+        axis 0 1 0
+        anchor 0 0 0.025
+      }
+      device [
+        RotationalMotor {
+          name "right wheel motor"
+          consumptionFactor 70
+          maxVelocity 100
+        }
+        PositionSensor {
+          name "right wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.04499999999999886 0.025
+        rotation 0.601628685869079 -0.6016286295636327 -0.5254387846636656 2.174010890097042
+        children [
+          USE WHEEL
+        ]
+        name "right wheel"
+        boundingObject USE WHEEL
+        physics USE PHYSICS_WHEEL
+        linearVelocity -0.14927912037784902 0.01477932253602062 1.2528046199413607e-06
+        angularVelocity -0.5911714174603959 -5.970804338437366 0.00012407789899325272
+      }
+    }
+    DEF LEFT_EYE DistanceSensor {
+      translation 0.042 0.02 0.063
+      rotation 0 0 -1 -0.499205
+      children [
+        DEF SENSOR Pose {
+          rotation 0.577656895078166 0.5771968951617173 -0.5771968951617173 -2.093935
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.975691 0.981481 0.0252992
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.004
+                radius 0.008
+              }
+            }
+          ]
+        }
+      ]
+      name "ds0"
+      lookupTable [
+        0 1024 0
+        0.05 1024 0
+        0.15 0 0
+      ]
+      numberOfRays 2
+      aperture 1
+    }
+    DEF RIGHT_EYE DistanceSensor {
+      translation 0.042 -0.02 0.063
+      rotation 0 0 1 -0.500795
+      children [
+        USE SENSOR
+      ]
+      name "ds1"
+      lookupTable [
+        0 1024 0
+        0.05 1024 0
+        0.15 0 0
+      ]
+      numberOfRays 2
+      aperture 1
+    }
+    DEF SMILE Pose {
+      translation 0.036 0 0.025
+      rotation 0.25056300542381216 -0.9351130202419243 -0.25056300542381216 1.637834
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.721569 0.290196 0.290196
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.018
+            radius 0.009
+            subdivision 3
+          }
+        }
+      ]
+    }
+    DEF EMITTER Emitter {
+      translation -0.000494421 1.14763e-08 10.59
+      rotation 0 0.7071067811865476 0.7071067811865476 3.141527
+      children [
+        DEF RANGE Pose {
+          translation 0 0.05 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 1 0 0
+                roughness 1
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.4
+                subdivision 2
+              }
+            }
+          ]
+        }
+      ]
+      range 0.4
+      channel 1
+    }
+  ]
+  name "MyBot emitter"
+  boundingObject DEF MYBOT_BOUNDING Pose {
+    translation 0 0 0.0415
+    rotation 0 0 1 1.570796
+    children [
+      USE BODY
+    ]
+  }
+  physics DEF MYBOT_PHYSICS Physics {
+    density -1
+    mass 0.5
+  }
+  controller "red"
+  linearVelocity -0.14927404741629263 0.014778855570427239 -1.6307252797815895e-08
+  angularVelocity 2.3868625875914418e-05 -1.3214319303451657e-06 0.00017498646203868202
+}
+Khepera3 {
+  hidden position_0_0 160792.61289911388
+  hidden position_0_1 160265.62178589325
+  hidden linearVelocity_0 0.28885931554898153 0.1871298695029647 -7.819805891378324e-10
+  hidden angularVelocity_0 -3.717273330495625e-06 -2.46174416058755e-06 -3.3371694967592496e-05
+  hidden rotation_1 -0.6380166656699636 0.6380166779006812 0.43112579724247563 3.955688340312328
+  hidden linearVelocity_1 0.28886019527870693 0.1871308373976977 -2.2022006787650762e-08
+  hidden angularVelocity_1 -8.82708872396876 13.625627399622045 -5.437343819457348e-05
+  hidden rotation_2 -0.47963886851744175 0.47963885343468055 0.7347742007468507 4.408963090049372
+  hidden linearVelocity_2 0.28885807347178966 0.18712946275668413 1.9573516686443082e-08
+  hidden angularVelocity_2 -8.827090667275183 13.625626013127492 -5.424166794646031e-05
+  translation 22.517124055066617 -16.13655070143831 -6.193516158675229
+  rotation -0.0005577436028979167 0.0018790551937598573 0.999998079034981 0.5748480666953816
+  controller "base"
+  turretSlot [
+    Receiver {
+      translation -0.1 0 0
+      channel 1
+    }
+    Camera {
+      translation -17.7 -13.58 0.2
+      rotation 0 0 1 -3.1415853071795863
+    }
+  ]
+}
